@@ -1,0 +1,177 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f5f9;
+    color: #243447;
+}
+
+header {
+    background: #123b5d;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 6px 0;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+.dashboard-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+button {
+    background: #176b9c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #123b5d;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.sensor-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-top: 6px solid #176b9c;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.sensor-card h3 {
+    margin-top: 0;
+}
+
+.sensor-card p {
+    margin: 12px 0;
+}
+
+.sensor-card.safe {
+    border-top-color: #16803c;
+}
+
+.sensor-card.caution {
+    border-top-color: #e5a000;
+}
+
+.sensor-card.unsafe {
+    border-top-color: #c62828;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.status.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.caution {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.unsafe {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.chart-container {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.chart-container canvas {
+    max-height: 350px;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+th {
+    background: #123b5d;
+    color: white;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+footer {
+    background: #123b5d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .dashboard-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rideau Canal Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Rideau Canal Monitoring Dashboard</h1>
+        <p>Real-Time Ice Conditions and Safety Monitoring</p>
+        <p>Simulated sensor data — Educational use only</p>
+    </header>
+
+    <main>
+        <section class="dashboard-info">
+            <span id="connection-status">Connecting...</span>
+            <span id="last-updated">Last updated: --</span>
+            <button id="refresh-button">Refresh Data</button>
+        </section>
+
+        <section>
+            <h2>Current Ice Conditions</h2>
+            <div id="sensor-cards" class="sensor-grid"></div>
+        </section>
+
+        <section class="charts-section">
+            <h2>Historical Trends</h2>
+
+            <div class="chart-container">
+                <h3>Average Ice Thickness (cm)</h3>
+                <canvas id="ice-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Average Surface Temperature (°C)</h3>
+                <canvas id="temperature-chart"></canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>Recent Sensor Readings</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Location</th>
+                            <th>Timestamp</th>
+                            <th>Ice Thickness (cm)</th>
+                            <th>Surface Temp (°C)</th>
+                            <th>Snow (cm)</th>
+                            <th>External Temp (°C)</th>
+                            <th>Readings</th>
+                            <th>Safety Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensor-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CST8916 - Remote Data and Real-Time Applications</p>
+        <p>Algonquin College | Final Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
