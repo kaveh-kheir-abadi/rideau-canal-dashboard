@@ -130,9 +130,13 @@ function renderTable(data) {
 
 // Generate historical charts
 function renderCharts(data) {
+    const oneHourAgo = Date.now() - 60 * 60 * 1000;
+
     const timestamps = [...new Set(
-        data.map(item => item.timestamp)
-    )].sort().slice(-24);
+    data
+        .filter(item => new Date(item.timestamp).getTime() >= oneHourAgo)
+        .map(item => item.timestamp)
+    )].sort();
 
     const labels = timestamps.map(timestamp =>
         new Date(timestamp).toLocaleTimeString([], {
