@@ -117,9 +117,88 @@ Detailed documentation:
 
 https://github.com/kaveh-kheir-abadi/rideau-canal-sensor-simulation
 
+
 ## Azure Deployment
 
-Pending deployment to Azure App Service.
+### Live Dashboard
+
+https://rideau-canal-dashboard-kaveh-a8hydtbfecetbvb7.belgiumcentral-01.azurewebsites.net
+
+### Azure App Service Configuration
+
+| Setting | Value |
+|---|---|
+| App Service | rideau-canal-dashboard-kaveh |
+| Resource Group | CST8916-FinalProject-RG |
+| Region | Belgium Central |
+| Operating System | Linux |
+| Runtime | Node.js 24 LTS |
+| Pricing Tier | Free F1 |
+| Deployment | GitHub Actions |
+| Authentication | User-assigned Managed Identity |
+
+### Deployment Steps
+
+1. Create an Azure App Service.
+2. Select Linux and Node.js 24 LTS.
+3. Configure the Free F1 pricing tier.
+4. Add the Cosmos DB environment variables under
+   Environment Variables > App Settings.
+5. Open Deployment Center.
+6. Select GitHub as the deployment source.
+7. Select the dashboard repository and main branch.
+8. Configure user-assigned identity authentication.
+9. Save the configuration to generate the GitHub Actions workflow.
+10. Verify that the Build and Deploy jobs succeed.
+11. Open the Azure App Service URL and verify the dashboard.
+
+### Environment Variables
+
+- COSMOS_ENDPOINT
+- COSMOS_KEY
+- COSMOS_DATABASE
+- COSMOS_CONTAINER
+
+The Cosmos DB key must be kept confidential.
+Azure App Service manages the application port.
+
+### CI/CD Pipeline
+
+GitHub Actions automatically builds, tests, and deploys
+the application when changes are pushed to the main branch.
+
+The pipeline performs JavaScript syntax checks using:
+
+```bash
+npm test
+```
+
+### Testing Results
+
+- Local dashboard successfully tested.
+- REST API successfully connected to Azure Cosmos DB.
+- GitHub Actions build and deployment succeeded.
+- Azure-hosted dashboard successfully displayed sensor data.
+- End-to-end testing confirmed that newly generated sensor
+  readings reached the deployed dashboard.
+
+The sensor simulator and Stream Analytics job may be stopped
+when not demonstrating the live pipeline to reduce costs.
+
+The dashboard remains accessible and displays the most
+recent stored readings.
+
+## Troubleshooting
+
+| Issue | Solution |
+|---|---|
+| npm install fails | Check Node.js installation and folder permissions |
+| Cosmos DB connection error | Verify environment variables and database credentials |
+| GitHub Actions test failure | Verify the npm test script and JavaScript syntax |
+| Dashboard does not update | Check the simulator and Stream Analytics job status |
+| No new aggregated data | Wait for the five-minute aggregation window |
+| Azure application fails to start | Check npm start configuration and App Service logs |
+
 
 ## Security
 
